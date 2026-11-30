@@ -93,7 +93,7 @@ def dfs(i,j, knapsack, dp):
         return 0, []
 
     if dp[i][j] is not None:
-        return dp[i][j]
+        return dp[i][j], []
 
     #calling functions
     if (j < knapsack.weights[i - 1]):  # skip current if the weight of the current item is greater then capacity
