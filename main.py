@@ -46,8 +46,10 @@ def traditional_approach(knapsack):
     """
     Task 1a: Dynamic Programming (traditional) approach
 
-    Returns a tuple (optimal_value, optimal_subset)
+    Returns a tuple (optimal_value, optimal_subset, basic_ops)
     """
+    basic_ops = 0
+
     # Create an (items x Capacity) table
     dp = [[0] * (knapsack.capacity + 1) for _ in range(len(knapsack.items) + 1)]
 
@@ -57,6 +59,7 @@ def traditional_approach(knapsack):
         cur_val = knapsack.values[i - 1]
 
         for j in range(1, knapsack.capacity + 1):
+            basic_ops += 1  # one table cell computed
             skip = dp[i - 1][j]
 
             # If the weight of this item is > than the 
@@ -82,7 +85,7 @@ def traditional_approach(knapsack):
 
     optimal_value = dp[len(knapsack.items)][knapsack.capacity]
 
-    return (optimal_value, optimal_subset[::-1])
+    return (optimal_value, optimal_subset[::-1], basic_ops)
 
 #This is the memory function implementation of the knapsack problem.
 def dfs(i,j, knapsack, dp):
@@ -249,7 +252,7 @@ print(f"Knapsack capacity: {knapsack.capacity}. Total number of items = {len(kna
 print()
 print(f"(1a) Traditional Dynamic Programming Optimal value: {traditional_approach_results[0]}")
 print(f"(1a) Traditional Dynamic Programming Optimal subset: {traditional_approach_results[1]}")
-print("(1a) Traditional Dynamic Programming Total Basic Ops: TBD TODO DO THIS DON'T FORGET DO THIS DON'T FORGET PLZ")
+print(f"(1a) Traditional Dynamic Programming Total Basic Ops: {traditional_approach_results[2]}")
 
 print()
 print(f"(1b) Memory Function Dynamic Programming Optimal value: {memory_function_results[0]}")
