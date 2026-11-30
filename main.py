@@ -59,7 +59,7 @@ def traditional_approach(knapsack):
         cur_val = knapsack.values[i - 1]
 
         for j in range(1, knapsack.capacity + 1):
-            basic_ops += 1  # one table cell computed
+            basic_ops += 1
             skip = dp[i - 1][j]
 
             # If the weight of this item is > than the 
@@ -129,8 +129,10 @@ def greedy_approach_with_sorting(knapsack):
     """
     Task 2a: Greedy approach using sorting
 
-    Returns a tuple (optimal_value, optimal_subset)
+    Returns a tuple (optimal_value, optimal_subset, basic_ops)
     """
+
+    basic_ops = 0
 
     value_to_weight = []
 
@@ -142,6 +144,8 @@ def greedy_approach_with_sorting(knapsack):
                 the item's 1-based index and ratio is its value/weight ratio.
                 Tuples are compared on the ratio (arr[i][1]) only.
         """
+        nonlocal basic_ops
+
         if len(arr) > 1:
 
             left = arr[:len(arr) // 2]
@@ -154,6 +158,7 @@ def greedy_approach_with_sorting(knapsack):
 
             # Merge the subarrays
             while i < len(left) and j < len(right):
+                basic_ops += 1
                 if left[i][1] >= right[j][1]:
                     arr[k] = left[i]
                     i += 1
@@ -192,6 +197,7 @@ def greedy_approach_with_sorting(knapsack):
         value, weight = knapsack.items[item_number - 1]
 
         # Stop at the first item that doesn't fit
+        basic_ops += 1
         if cur_weight + weight > knapsack.capacity:
             break
 
@@ -199,7 +205,7 @@ def greedy_approach_with_sorting(knapsack):
         optimal_value += value
         optimal_subset.append(item_number)
 
-    return (optimal_value, sorted(optimal_subset))
+    return (optimal_value, sorted(optimal_subset), basic_ops)
 
 #Memory function implementation of the knapsack problem, but with a hash table instead of a 2D array.
 def dfs_hash(i,j, knapsack, dp):
@@ -262,4 +268,4 @@ print("(1b) Memory Function Dynamic Programming Total Basic Ops: TBD TODO DO THI
 print()
 print(f"(2a) Greedy Approach Optimal value: {greedy_approach[0]}")
 print(f"(2a) Greedy Approach Optimal subset: {greedy_approach[1]}")
-print("(2a) Greedy Approach Total Basic Ops: TBD TODO DO THIS DON'T FORGET DO THIS DON'T FORGET PLZ")
+print(f"(2a) Greedy Approach Total Basic Ops: {greedy_approach[2]}")
