@@ -3,6 +3,7 @@ from models.knapsack import Knapsack
 from solvers.traditional_dp import traditional_approach
 from solvers.memory_function import memory_function
 from solvers.greedy_sort import greedy_approach_with_sorting
+from solvers.greedy_heap import greedy_approach_with_heap
 
 parser = argparse.ArgumentParser()
 
@@ -50,6 +51,7 @@ except FileNotFoundError as e:
 traditional_approach_results = traditional_approach(knapsack)
 memory_function_results = memory_function(knapsack)
 greedy_approach = greedy_approach_with_sorting(knapsack)
+greedy_heap_approach = greedy_approach_with_heap(knapsack)
 
 print(f"Knapsack capacity: {knapsack.capacity}. Total number of items = {len(knapsack.items)}")
 print()
@@ -66,3 +68,8 @@ print()
 print(f"(2a) Greedy Approach Optimal value: {greedy_approach[0]}")
 print(f"(2a) Greedy Approach Optimal subset: {greedy_approach[1]}")
 print(f"(2a) Greedy Approach Total Basic Ops: {greedy_approach[2]}")
+
+print()
+print(f"(2b) Heap-based Greedy Approach Optimal value: {greedy_heap_approach[0]}")
+print(f"(2b) Heap-based Greedy Approach Optimal subset: {greedy_heap_approach[1]}")
+print(f"(2b) Heap-based Greedy Approach Total Basic Ops: {greedy_heap_approach[2]}")
