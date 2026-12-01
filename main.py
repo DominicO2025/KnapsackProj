@@ -62,7 +62,7 @@ print(f"(1a) Traditional Dynamic Programming Total Basic Ops: {traditional_appro
 print()
 print(f"(1b) Memory Function Dynamic Programming Optimal value: {memory_function_results[0]}")
 print(f"(1b) Memory Function Dynamic Programming Optimal subset: {memory_function_results[1]}")
-print("(1b) Memory Function Dynamic Programming Total Basic Ops: TBD TODO DO THIS DON'T FORGET DO THIS DON'T FORGET PLZ")
+print(f"(1b) Memory Function Dynamic Programming Total Basic Ops: {memory_function_results[2]}")
 
 print()
 print(f"(2a) Greedy Approach Optimal value: {greedy_approach[0]}")
