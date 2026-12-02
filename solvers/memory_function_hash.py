@@ -1,42 +1,92 @@
-from solvers.memory_function import dfs
+from typing import Optional
 
-#Memory function implementation of the knapsack problem, but with a hash table instead of a 2D array.
-def dfs_hash(i,j, knapsack, dp):
+class HashTableBucket:
+    def __init__(self, key=(-1, -1), value=-1):
+        self.key = key
+        self.value = value
+        self.next = None
 
-    key = (i - 1) * knapsack.capacity + 1
 
-    if i <= 0 or j <= 0: #return 0 if out of bounds
-        return 0, []
+def memory_function_hash(knapsack, k: int):
 
-    #calling functions
-    if (j < knapsack.weights[i - 1]):  # skip current if the weight of the current item is greater then capacity
-        return dfs(i-1, j, knapsack, dp)
+    hash_table: list[Optional[HashTableBucket]] = [None] * k 
 
-    #grabbing vals from recurrsion
-    item_above, op_sub1 = dfs(i-1, j, knapsack, dp)
-    item_previous, op_sub2 = dfs(i-1, j - knapsack.weights[i - 1], knapsack, dp)
+    basic_ops = 0
+    space_taken = 0
 
-    #Have to do if statement, to know which val to put into current element with correct optimal subset
-    if (item_above > (item_previous + knapsack.values[i-1])):
-        dp[i][j] = item_above
-        return item_above, op_sub1
+    def hash(i, j):
+        return ((i - 1) * knapsack.capacity + j) % k
 
-    dp[i][j] = item_previous + knapsack.values[i-1]
+    def look_up(i, j):
+        node = hash_table[hash(i, j)]
 
-    return item_previous + knapsack.values[i-1], op_sub2 + [i]
+        while node is not None:
+            if node.key == (i, j):
+                return node.value
+            node = node.next
+        return None
 
-def memory_function_hash(knapsack):
-    """
-    Task 1a: Dynamic Programming (memory function) approach, but using a hash table
+    def insert(i, j, value):
+        nonlocal space_taken
+        space_taken += 1
 
-    Returns a tuple (optimal_value, optimal_subset)
-    """
+        index = hash(i, j)
+        node = hash_table[index]
 
-    numBuckets = knapsack.setBuckets()
+        if node is None:
+            hash_table[index] = HashTableBucket((i, j), value)
+            return
 
-    # replace with hash table implementation
-    dp = set()
+        while node.next is not None:
+            node = node.next
 
-    optimal_value, optimal_subset = dfs_hash(len(knapsack.items), knapsack.capacity, knapsack, dp)
+        node.next = HashTableBucket((i, j), value)
 
-    return (optimal_value, optimal_subset)
+    def get_optimal_value(i, j):
+        nonlocal basic_ops
+
+        if i == 0 or j == 0:
+            return 0
+
+        cache = look_up(i, j)
+
+        if cache is not None:
+            return cache
+
+        basic_ops += 1
+
+        weight = knapsack.weights[i - 1]
+        value = knapsack.values[i - 1]
+
+        if j < weight:
+            # Item i doesn't fit, skip it
+            result = get_optimal_value(i - 1, j)
+        else:
+            result = max(
+                get_optimal_value(i - 1, j),
+                value + get_optimal_value(i - 1, j - weight),
+            )
+
+        insert(i, j, result)
+        return result
+
+    def get_optimal_subset():
+        optimal_subset = []
+        cur_weight = knapsack.capacity
+
+        for i in range(len(knapsack.items), 0, -1):
+            # get_optimal_value handles the i == 0 and j == 0 base cases
+            # since everything was already calculated, this will return from the cache
+            if get_optimal_value(i - 1, cur_weight) == get_optimal_value(i, cur_weight):
+                continue
+        
+            cur_weight -= knapsack.weights[i - 1]
+            optimal_subset.append(i)
+
+        return optimal_subset
+
+    optimal_value = get_optimal_value(len(knapsack.items), knapsack.capacity)
+    optimal_subset = get_optimal_subset()
+
+    return (optimal_value, optimal_subset[::-1], basic_ops, space_taken)
+    

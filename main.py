@@ -2,6 +2,7 @@ import argparse
 from models.knapsack import Knapsack
 from solvers.traditional_dp import traditional_approach
 from solvers.memory_function import memory_function
+from solvers.memory_function_hash import memory_function_hash
 from solvers.greedy_sort import greedy_approach_with_sorting
 from solvers.greedy_heap import greedy_approach_with_heap
 
@@ -50,6 +51,7 @@ except FileNotFoundError as e:
 #actual main function call
 traditional_approach_results = traditional_approach(knapsack)
 memory_function_results = memory_function(knapsack)
+memory_function_hash_results = memory_function_hash(knapsack, len(knapsack.items)) # k value is arbitrary for now 
 greedy_approach = greedy_approach_with_sorting(knapsack)
 greedy_heap_approach = greedy_approach_with_heap(knapsack)
 
@@ -63,6 +65,12 @@ print()
 print(f"(1b) Memory Function Dynamic Programming Optimal value: {memory_function_results[0]}")
 print(f"(1b) Memory Function Dynamic Programming Optimal subset: {memory_function_results[1]}")
 print(f"(1b) Memory Function Dynamic Programming Total Basic Ops: {memory_function_results[2]}")
+
+print()
+print(f"(1c) Space-efficient Dynamic Programming Optimal value: {memory_function_hash_results[0]}")
+print(f"(1c) Space-efficient Dynamic Programming Optimal subset: {memory_function_hash_results[1]}")
+print(f"(1c) Space-efficient Dynamic Programming Total Basic Ops: {memory_function_hash_results[2]}")
+print(f"(1c) Space-efficient Dynamic Programming Space Taken: {memory_function_hash_results[3]}")
 
 print()
 print(f"(2a) Greedy Approach Optimal value: {greedy_approach[0]}")
