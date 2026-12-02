@@ -32,6 +32,8 @@ def traditional_approach(knapsack):
     # Backtrack to get optimal subset
     cur_weight = knapsack.capacity
     for i in range(len(knapsack.items), 0, -1):
+        basic_ops += 1
+        
         if (dp[i - 1][cur_weight] == dp[i][cur_weight]):
             continue
 
