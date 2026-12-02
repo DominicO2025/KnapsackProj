@@ -13,6 +13,7 @@ def greedy_approach_with_heap(knapsack):
     for i in range(len(knapsack.items)):
         value, weight = knapsack.items[i]
         heap.append((i + 1, value / weight))
+        basic_ops += 1 
 
     def sift_down(k):
         nonlocal basic_ops
@@ -42,6 +43,9 @@ def greedy_approach_with_heap(knapsack):
             k = child_to_swap
     
     def delete_max():
+        nonlocal basic_ops
+        basic_ops += 1 
+
         heap[0], heap[-1] = heap[-1], heap[0] # Swap the top with the last element
         max_item = heap.pop() # Remove the last element
         sift_down(0) # Sift down that value
@@ -53,19 +57,28 @@ def greedy_approach_with_heap(knapsack):
 
     cur_weight = 0
     optimal_value = 0
-    optimal_subset = []
+
+    # taken[i] is True if item i is in the knapsack
+    taken = [False] * (len(knapsack.items) + 1)
 
     # Take items from highest to lowest value/weight ratio
     while len(heap) > 0:
         item_number, _ = delete_max()
         value, weight = knapsack.items[item_number - 1]
 
-        basic_ops += 1
+        basic_ops += 1 # Checking whether the item fits is one operation
         if cur_weight + weight > knapsack.capacity:
             break
 
         cur_weight += weight
         optimal_value += value
-        optimal_subset.append(item_number)
+        taken[item_number] = True
+        basic_ops += 1 # Recording the item as taken is one operation
 
-    return (optimal_value, sorted(optimal_subset), basic_ops)
+    optimal_subset = []
+    for i in range(1, len(knapsack.items) + 1):
+        basic_ops += 1 # Checking whether item i was taken is one operation
+        if taken[i]:
+            optimal_subset.append(i)
+
+    return (optimal_value, optimal_subset, basic_ops)
