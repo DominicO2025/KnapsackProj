@@ -74,7 +74,11 @@ def memory_function_hash(knapsack, k: int):
         optimal_subset = []
         cur_weight = knapsack.capacity
 
+        nonlocal basic_ops
+
         for i in range(len(knapsack.items), 0, -1):
+            basic_ops += 1
+
             # get_optimal_value handles the i == 0 and j == 0 base cases
             # since everything was already calculated, this will return from the cache
             if get_optimal_value(i - 1, cur_weight) == get_optimal_value(i, cur_weight):
