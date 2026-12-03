@@ -26,3 +26,13 @@ are included.
 ```
 $ python main.py 1
 ```
+
+## Steam Sale Optimizer
+
+A web page that picks the best set of well-known Steam sale games (the 1,000 best sellers) for a budget, using the knapsack solvers in `solvers/`. Each game's weight is its sale price and its value is its review quality times how many people are playing it.
+
+```
+pip install requests flask
+python -m steam.fetch   # about 30 minutes; rerun to resume if stopped
+python -m steam.app     # then open http://127.0.0.1:5000
+```

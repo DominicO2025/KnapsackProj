@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam sale picks for your budget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="controls">
+      <div class="field pin-field">
+        <label for="pin-input" class="field-label">Must-have games</label>
+        <div id="pin-search" class="box pin-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#5b6574" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="pin-input" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="Search games to pin" role="combobox" aria-autocomplete="list"
+                 aria-controls="pin-results" aria-expanded="false" aria-describedby="pin-hint pin-note">
+          <ul id="pin-results" class="pin-results" role="listbox" aria-label="Matching games" hidden></ul>
+        </div>
+        <p id="pin-hint" class="field-hint">Pinned games are always in your set.</p>
+      </div>
+      <form id="budget-form" class="field budget-field" novalidate>
+        <label for="budget" class="field-label">Budget <span class="visually-hidden">in dollars</span></label>
+        <div class="box">
+          <span class="dollar" aria-hidden="true">$</span>
+          <input id="budget" type="text" inputmode="decimal" autocomplete="off"
+                 placeholder="Type an amount" aria-describedby="summary">
+        </div>
+        <div class="presets" role="group" aria-label="Quick budgets">
+          <button type="button" class="preset" data-amount="10" aria-pressed="false">$10</button>
+          <button type="button" class="preset" data-amount="20" aria-pressed="false">$20</button>
+          <button type="button" class="preset" data-amount="50" aria-pressed="false">$50</button>
+          <button type="button" class="preset" data-amount="100" aria-pressed="false">$100</button>
+        </div>
+      </form>
+    </div>
+    <p id="pin-note" class="pin-note" role="status" aria-live="polite"></p>
+    <div id="pinned" class="pinned" aria-label="Pinned games" hidden></div>
+    <p id="summary" class="summary" role="status" aria-live="polite">Loading games…</p>
+  </div>
+</header>
+<main>
+  <section id="totals" class="totals" aria-label="Totals for this budget" hidden>
+    <div class="stat"><span class="stat-label">Games</span><span id="t-games" class="stat-value"></span></div>
+    <div class="stat"><span class="stat-label">Spent</span><span id="t-spent" class="stat-value"></span></div>
+    <div class="stat"><span class="stat-label">Left</span><span id="t-left" class="stat-value"></span></div>
+    <div class="stat"><span class="stat-label">Optimal score</span><span id="t-score" class="stat-value"></span></div>
+  </section>
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty" hidden></div>
+  <div class="notes">
+    <p id="footnote"></p>
+    <p id="solve-stats" class="solve-stats"></p>
+  </div>
+</main>
+</body>
+</html>
