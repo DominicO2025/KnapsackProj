@@ -1,5 +1,3 @@
-
-
 def memory_function(knapsack):
     """
     Task 1b: Dynamic Programming (memory function) approach
@@ -9,40 +7,40 @@ def memory_function(knapsack):
     # Create an (items x Capacity) table
     dp = [[None] * (knapsack.capacity + 1) for _ in range(len(knapsack.items) + 1)]
 
-    basic_ops = 0
+    for j in range(knapsack.capacity + 1):
+        dp[0][j] = 0
+    for i in range(len(knapsack.items) + 1):
+        dp[i][0] = 0
 
+    basic_ops = 0
 
     #This is the memory function implementation of the knapsack problem.
     def dfs(i, j):
         nonlocal basic_ops
         
-        if i <= 0 or j <= 0: #return 0 if out of bounds
-            return 0, []
-
         if dp[i][j] is not None:
             return dp[i][j]
 
         basic_ops += 1
 
-        #calling functions
-        if (j < knapsack.weights[i - 1]):  # skip current if the weight of the current item is greater then capacity
+        if j < knapsack.weights[i - 1]:  # item i doesn't fit, so skip it
             dp[i][j] = dfs(i - 1, j)
-            return dp[i][j]
-
-        #grabbing vals from recurrsion
-        item_above, op_sub1 = dfs(i-1, j)
-        item_previous, op_sub2 = dfs(i-1, j - knapsack.weights[i - 1])
-
-        #Have to do if statement, to know which val to put into current element with correct optimal subset
-        #On ties, skip the item (>=) so the subset matches the traditional approach's backtracking
-        if (item_above >= (item_previous + knapsack.values[i-1])):
-            dp[i][j] = (item_above, op_sub1)
-            return dp[i][j]
-
-        dp[i][j] = (item_previous + knapsack.values[i-1], op_sub2 + [i])
+        else:
+            dp[i][j] = max(dfs(i - 1, j), dfs(i - 1, j - knapsack.weights[i - 1]) + knapsack.values[i - 1])
 
         return dp[i][j]
 
-    optimal_value, optimal_subset = dfs(len(knapsack.items), knapsack.capacity)
+    optimal_subset = []
+    optimal_value = dfs(len(knapsack.items), knapsack.capacity)
 
-    return (optimal_value, optimal_subset, basic_ops)
+    cur_weight = knapsack.capacity
+    for i in range(len(knapsack.items), 0, -1):
+        basic_ops += 1
+    
+        if (dp[i - 1][cur_weight] == dp[i][cur_weight]):
+            continue
+    
+        cur_weight -= knapsack.weights[i - 1]
+        optimal_subset.append(i)
+
+    return (optimal_value, optimal_subset[::-1], basic_ops)
