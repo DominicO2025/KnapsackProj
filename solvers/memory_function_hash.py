@@ -5,11 +5,18 @@ class HashTableBucket:
     def __init__(self, key=(-1, -1), value=-1):
         self.key = key
         self.value = value
-        self.next = None
+        self.next: Optional["HashTableBucket"] = None
 
-def memory_function_hash(knapsack, k: int):
+def memory_function_hash(knapsack, k: int, hash_function: str = "hash"):
+    """
+    Task 1c: memory function with a hash table of k buckets.
 
-    hash_table: list[Optional[HashTableBucket]] = [None] * k 
+    hash_function picks the hash: "hash" (the vanilla one) or "custom_hash" (the bit-concatenation one).
+    """
+    if hash_function not in ("hash", "custom_hash"):
+        raise ValueError(f"unknown hash_function: {hash_function!r}")
+
+    hash_table: list[Optional[HashTableBucket]] = [None] * k
 
     basic_ops = 0
     space_taken = 0
@@ -17,19 +24,22 @@ def memory_function_hash(knapsack, k: int):
     def hash(i, j):
         return ((i - 1) * knapsack.capacity + j) % k
 
-    def custom_hash(i, j, W, n):
-        bn = math.ceil(math.log2(n+1))
-        bw = math.ceil(math.log2(W+1))
+    def custom_hash(i, j):
+        # bit lengths for custom_hash, computed once
+        bn = math.ceil(math.log2(len(knapsack.items) + 1))
+        bw = math.ceil(math.log2(knapsack.capacity + 1))
 
         ri = f"{i:0{bn}b}"
         rj = f"{j:0{bw}b}"
 
         rij = "1" + ri + rj
 
-        return int(rij, 2) % knapsack.capacity
+        return int(rij, 2) % k
+
+    hash_index = hash if hash_function == "hash" else custom_hash
 
     def look_up(i, j):
-        node = hash_table[hash(i, j)]
+        node = hash_table[hash_index(i, j)]
 
         while node is not None:
             if node.key == (i, j):
@@ -41,7 +51,7 @@ def memory_function_hash(knapsack, k: int):
         nonlocal space_taken
         space_taken += 1
 
-        index = hash(i, j)
+        index = hash_index(i, j)
         node = hash_table[index]
 
         if node is None:
