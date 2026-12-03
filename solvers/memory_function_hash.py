@@ -1,11 +1,11 @@
 from typing import Optional
+import math
 
 class HashTableBucket:
     def __init__(self, key=(-1, -1), value=-1):
         self.key = key
         self.value = value
         self.next = None
-
 
 def memory_function_hash(knapsack, k: int):
 
@@ -16,6 +16,17 @@ def memory_function_hash(knapsack, k: int):
 
     def hash(i, j):
         return ((i - 1) * knapsack.capacity + j) % k
+
+    def custom_hash(i, j, W, n):
+        bn = math.ciel(math.log2(n-1))
+        bw = math.ciel(math.log2(W-1))
+
+        ri = f"{bn:0{j}b}"
+        rj = f"{bw:0{j}b}"
+
+        rij = "1" + ri + rj
+
+        return int(rij) % knapsack.capactiy
 
     def look_up(i, j):
         node = hash_table[hash(i, j)]
