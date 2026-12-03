@@ -18,15 +18,15 @@ def memory_function_hash(knapsack, k: int):
         return ((i - 1) * knapsack.capacity + j) % k
 
     def custom_hash(i, j, W, n):
-        bn = math.ciel(math.log2(n-1))
-        bw = math.ciel(math.log2(W-1))
+        bn = math.ceil(math.log2(n+1))
+        bw = math.ceil(math.log2(W+1))
 
-        ri = f"{bn:0{j}b}"
-        rj = f"{bw:0{j}b}"
+        ri = f"{i:0{bn}b}"
+        rj = f"{j:0{bw}b}"
 
         rij = "1" + ri + rj
 
-        return int(rij) % knapsack.capactiy
+        return int(rij, 2) % knapsack.capacity
 
     def look_up(i, j):
         node = hash_table[hash(i, j)]
