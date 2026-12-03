@@ -39,11 +39,13 @@ def memory_function_hash(knapsack, k: int, hash_function: str = "hash"):
     hash_index = hash if hash_function == "hash" else custom_hash
 
     def look_up(i, j):
+        nonlocal basic_ops
         node = hash_table[hash_index(i, j)]
 
         while node is not None:
             if node.key == (i, j):
                 return node.value
+            basic_ops += 1  # Count basic operation if there is a collisoon in look up
             node = node.next
         return None
 
