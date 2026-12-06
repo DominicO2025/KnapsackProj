@@ -51,7 +51,7 @@ except FileNotFoundError as e:
 #actual main function call
 traditional_approach_results = traditional_approach(knapsack)
 memory_function_results = memory_function(knapsack)
-memory_function_hash_results = memory_function_hash(knapsack, (knapsack.capacity + 1)  * (len(knapsack.items) + 1)) # k value is arbitrary for now 
+memory_function_hash_results = memory_function_hash(knapsack, int(0.4 * (knapsack.capacity)  * (len(knapsack.items))))
 greedy_approach = greedy_approach_with_sorting(knapsack)
 greedy_heap_approach = greedy_approach_with_heap(knapsack)
 
