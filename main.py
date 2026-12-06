@@ -55,6 +55,9 @@ memory_function_hash_results = memory_function_hash(knapsack, (knapsack.capacity
 greedy_approach = greedy_approach_with_sorting(knapsack)
 greedy_heap_approach = greedy_approach_with_heap(knapsack)
 
+print()
+print(f"File containing the capacity, weights, and values are: {capacity_file_name}, {weights_file_name}, and {values_file_name}")
+print()
 print(f"Knapsack capacity: {knapsack.capacity}. Total number of items = {len(knapsack.items)}")
 print()
 print(f"(1a) Traditional Dynamic Programming Optimal value: {traditional_approach_results[0]}")
