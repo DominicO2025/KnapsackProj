@@ -19,7 +19,6 @@ python main.py <input_file_number>
 
 `<input_file_number>` selects which dataset to load. For example, `python main.py 1`
 reads `data/p01_c.txt`, `data/p01_v.txt` and `data/p01_w.txt`.
-are included.
 
 ### Example
 
