@@ -1,15 +1,15 @@
 
 File containing the capacity, weights, and values are: p06_c.txt, p06_w.txt, and p06_v.txt
 
-Knapsack capacity: 170. Total number of items = 7
+Knapsack capacity = 170. Total number of items = 7
 
 (1a) Traditional Dynamic Programming Optimal value: 1735
 (1a) Traditional Dynamic Programming Optimal subset: [2, 4, 7]
 (1a) Traditional Dynamic Programming Total Basic Ops: 1197
 
-(1b) Memory Function Dynamic Programming Optimal value: 1735
-(1b) Memory Function Dynamic Programming Optimal subset: [2, 4, 7]
-(1b) Memory Function Dynamic Programming Total Basic Ops: 88
+(1b) Memory-function Dynamic Programming Optimal value: 1735
+(1b) Memory-function Dynamic Programming Optimal subset: [2, 4, 7]
+(1b) Memory-function Dynamic Programming Total Basic Ops: 88
 
 (1c) Space-efficient Dynamic Programming Optimal value: 1735
 (1c) Space-efficient Dynamic Programming Optimal subset: [2, 4, 7]

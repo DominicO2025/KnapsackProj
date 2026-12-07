@@ -1,15 +1,15 @@
 
 File containing the capacity, weights, and values are: p01_c.txt, p01_w.txt, and p01_v.txt
 
-Knapsack capacity: 165. Total number of items = 10
+Knapsack capacity = 165. Total number of items = 10
 
 (1a) Traditional Dynamic Programming Optimal value: 309
 (1a) Traditional Dynamic Programming Optimal subset: [1, 2, 3, 4, 6]
 (1a) Traditional Dynamic Programming Total Basic Ops: 1660
 
-(1b) Memory Function Dynamic Programming Optimal value: 309
-(1b) Memory Function Dynamic Programming Optimal subset: [1, 2, 3, 4, 6]
-(1b) Memory Function Dynamic Programming Total Basic Ops: 189
+(1b) Memory-function Dynamic Programming Optimal value: 309
+(1b) Memory-function Dynamic Programming Optimal subset: [1, 2, 3, 4, 6]
+(1b) Memory-function Dynamic Programming Total Basic Ops: 189
 
 (1c) Space-efficient Dynamic Programming Optimal value: 309
 (1c) Space-efficient Dynamic Programming Optimal subset: [1, 2, 3, 4, 6]
